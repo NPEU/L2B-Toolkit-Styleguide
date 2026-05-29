@@ -1,0 +1,18 @@
+@use "../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+@use "settings" as project;
+
+@use "mixins" as mixins;
+
+
+@mixin emit() {
+    :root {
+        --body-background-color: var(--base-ui-color-light);
+        --main-padding: 0;
+        --main-background-color: #fff;
+
+        @each $name, $settings in project.$colors {
+            @include mixins.colour-output($name, $settings);
+        }
+    }
+
+}

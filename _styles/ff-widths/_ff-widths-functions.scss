@@ -1,0 +1,36 @@
+@use "sass:math";
+@use "sass:string";
+
+@function strip-unit($number) {
+    @if math.is-unitless($number) {
+        @return $number;
+    }
+
+    @return math.div($number, $number * 0 + 1);
+}
+
+/// Replace `$search` with `$replace` in `$string`.
+@function str-replace($string, $search, $replace: "") {
+    @if $search == "" {
+        @return $string;
+    }
+
+    $index: string.index($string, $search);
+
+    @if $index {
+        @return string.slice($string, 1, $index - 1)
+            + $replace
+            + str-replace(
+                string.slice($string, $index + string.length($search)),
+                $search,
+                $replace
+            );
+    }
+
+    @return $string;
+}
+
+@function safe-num($number) {
+    $n: "#{strip-unit($number)}";
+    @return str-replace($n, ".", "-");
+}

@@ -1,0 +1,43 @@
+@use "ff-widths-settings" as ff;
+@use "ff-widths-functions" as fn;
+
+//@mixin ff-width($max-width, $breakpoint, $min-width) {
+//    max-width: $max-width !important;
+//    width: calc((#{$breakpoint} - 100%) * 1000) !important;
+//    min-width: $min-width !important;
+//
+//    // If gap (inc flexbox gap) is supported we need to account for that:
+//    @supports (gap: 10px) or (text-transform: full-size-kana) or (translate: 10px) or (content-visibility: auto) {
+//        min-width: calc(#{$min-width} - var(--g, 0)) !important;
+//    }
+//}
+
+@mixin ff-widths(
+    $max-widths: ff.$ff-max-widths,
+    $breakpoints: ff.$ff-breakpoints,
+    $min-widths: ff.$ff-min-widths,
+    $prefix: ff.$ff-prefix
+) {
+    @each $max-width in $max-widths {
+        @each $breakpoint in $breakpoints {
+            @each $min-width in $min-widths {
+                $name: fn.safe-num($max-width) + "--" + fn.safe-num($breakpoint) + "--" + fn.safe-num($min-width);
+
+                //.#{$prefix}#{$name} {
+                //    @include ff-width($max-width, $breakpoint, $min-width);
+                //}
+                .#{$prefix}#{$name} {
+                    width: 100%;
+                }
+
+                @container (width > #{$breakpoint}) {
+                    .#{$prefix}#{$name} {
+                        // We need to deduct gap space from the calculations, though I can't
+                        // understand why 1 --g is enough, even if there are many gaps.
+                        width: calc(#{$min-width} - var(--g, 0));
+                    }
+                }
+            }
+        }
+    }
+}

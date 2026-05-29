@@ -1,0 +1,242 @@
+/*
+    Border
+    ======
+    
+    Note that to maintain the baseline rhythm and text-indents, border widths need to be deducted 
+    from the padding, so the `--p-adjust-t` vars set those adjustments up for other patterns to
+    make use of (e.g. c-panel).
+
+*/
+
+$border-namespace: d- !default;
+
+$border-size: $s__border-width;
+$border-size--thick: $s__border-width * 3;
+
+@mixin bd() {
+    border-width: 0;
+    border-style: solid;
+    border-color: hsl(var(--t-bd-color-h), var(--t-bd-color-s), var(--t-bd-color-l));
+}
+
+@mixin bd-primary() {    
+    --t-bd-color: var(--t-primary-color);
+    --t-bd-color-h: var(--t-primary-color-h);
+    --t-bd-color-s: var(--t-primary-color-s);
+    --t-bd-color-l: var(--t-primary-color-l);
+}
+
+@mixin bd-secondary() {    
+    --t-bd-color: var(--t-secondary-color);
+    --t-bd-color-h: var(--t-secondary-color-h);
+    --t-bd-color-s: var(--t-secondary-color-s);
+    --t-bd-color-l: var(--t-secondary-color-l);
+}
+
+@mixin bd-neutral() {    
+    --t-bd-color: var(--t-neutral-color);
+    --t-bd-color-h: var(--t-neutral-color-h);
+    --t-bd-color-s: var(--t-neutral-color-s);
+    --t-bd-color-l: var(--t-neutral-color-l);
+}
+
+
+[class*="#{$border-namespace}border"] {
+    @include bd();
+    @include bd-primary();
+
+}
+
+[class*="#{$border-namespace}border"].t-secondary {
+    @include bd-secondary();
+    
+}
+
+[class*="#{$border-namespace}border"].t-neutral {
+    @include bd-neutral();
+}
+
+.#{$border-namespace}border {
+    border-width: $border-size;
+    --p-adjust-t: #{$border-size};
+    --p-adjust-r: #{$border-size};
+    --p-adjust-b: #{$border-size};
+    --p-adjust-l: #{$border-size};
+}
+
+.#{$border-namespace}border--thick {
+    border-width: $border-size--thick;
+    --p-adjust-t: #{$border-size--thick};
+    --p-adjust-r: #{$border-size--thick};
+    --p-adjust-b: #{$border-size--thick};
+    --p-adjust-l: #{$border-size--thick};
+}
+
+.#{$border-namespace}border--top {
+    border-top-width: $border-size;
+    --p-adjust-t: #{$border-size};
+}
+
+.#{$border-namespace}border--top--thick {
+    border-top-width: $border-size--thick;
+    --p-adjust-t: #{$border-size--thick};
+}
+
+.#{$border-namespace}border--right {
+    border-right-width: $border-size;
+    --p-adjust-r: #{$border-size};
+}
+
+.#{$border-namespace}border--right--thick {
+    border-right-width: $border-size--thick;
+    --p-adjust-r: #{$border-size--thick};
+}
+
+.#{$border-namespace}border--bottom {
+    border-bottom-width: $border-size;
+    --p-adjust-b: #{$border-size};
+}
+
+.#{$border-namespace}border--bottom--thick {
+    border-bottom-width: $border-size--thick;
+    --p-adjust-b: #{$border-size--thick};
+}
+
+.#{$border-namespace}border--left {
+    border-left-width: $border-size;
+    --p-adjust-l: #{$border-size};
+}
+
+.#{$border-namespace}border--left--thick {
+    border-left-width: $border-size--thick;
+    --p-adjust-l: #{$border-size--thick};
+}
+
+
+
+
+
+
+.#{$border-namespace}border--light {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-primary-color-l--light);
+    /**/
+
+}
+.#{$border-namespace}border--light.t-secondary {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-secondary-color-l--light);
+    /**/
+
+}
+.#{$border-namespace}border--light.t-neutral {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-neutral-color-l--light);
+    /**/
+}
+
+/*
+    This isn't necessary while the IE11 stuff is present above, but keep it here for when the
+    IE11 stuff isn't needed any more.
+*
+@supports (--css: variables) {
+    .#{$border-namespace}border--light {
+        --t-primary-color-l: calc(var(--t-primary-color-l-copy) + ((100% - var(--t-primary-color-l-copy)) * var(--t-light-adjust)));
+        --t-secondary-color-l: calc(var(--t-secondary-color-l-copy) + ((100% - var(--t-secondary-color-l-copy)) * var(--t-light-adjust)));
+        --t-neutral-color-l: calc(var(--t-neutral-color-l-copy) + ((100% - var(--t-neutral-color-l-copy)) * var(--t-light-adjust)));
+    }
+}
+/**/
+
+.#{$border-namespace}border--very-light {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-primary-color-l--very-light);
+    /**/
+
+}
+.#{$border-namespace}border--very-light.t-secondary {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-secondary-color-l--very-light);
+    /**/
+
+}
+.#{$border-namespace}border--very-light.t-neutral {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-neutral-color-l--very-light);
+    /**/
+}
+
+/*
+    This isn't necessary while the IE11 stuff is present above, but keep it here for when the
+    IE11 stuff isn't needed any more.
+*
+@supports (--css: variables) {
+    .#{$border-namespace}border--very-light {
+        --t-primary-color-l: calc(var(--t-primary-color-l-copy) + ((100% - var(--t-primary-color-l-copy)) * var(--t-very-light-adjust)));
+        --t-secondary-color-l: calc(var(--t-secondary-color-l-copy) + ((100% - var(--t-secondary-color-l-copy)) * var(--t-very-light-adjust)));
+        --t-neutral-color-l: calc(var(--t-neutral-color-l-copy) + ((100% - var(--t-neutral-color-l-copy)) * var(--t-very-light-adjust)));
+    }
+}
+/**/
+
+.#{$border-namespace}border--dark {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-primary-color-l--dark);
+    /**/
+
+}
+.#{$border-namespace}border--dark.t-secondary {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-secondary-color-l--dark);
+    /**/
+
+}
+.#{$border-namespace}border--dark.t-neutral {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-neutral-color-l--dark);
+    /**/
+}
+
+/*
+    This isn't necessary while the IE11 stuff is present above, but keep it here for when the
+    IE11 stuff isn't needed any more.
+*
+@supports (--css: variables) {
+    .#{$border-namespace}border--dark {
+        --t-primary-color-l: calc(var(--t-primary-color-l-copy) * var(--t-dark-adjust));
+        --t-secondary-color-l: calc(var(--t-secondary-color-l-copy) * var(--t-dark-adjust));
+        --t-neutral-color-l: calc(var(--t-neutral-color-l-copy) * var(--t-dark-adjust));
+    }
+}
+/**/
+
+.#{$border-namespace}border--very-dark {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-primary-color-l--very-dark);
+    /**/
+
+}
+.#{$border-namespace}border--very-dark.t-secondary {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-secondary-color-l--very-dark);
+    /**/
+
+}
+.#{$border-namespace}border--very-dark.t-neutral {
+    /* For IE11: */
+    --t-bd-color-l: var(--t-neutral-color-l--very-dark);
+    /**/
+}
+
+/*
+    This isn't necessary while the IE11 stuff is present above, but keep it here for when the
+    IE11 stuff isn't needed any more.
+*
+@supports (--css: variables) {
+    .#{$border-namespace}border--very-dark {
+        --t-primary-color-l: calc(var(--t-primary-color-l-copy) * var(--t-very-dark-adjust));
+        --t-secondary-color-l: calc(var(--t-secondary-color-l-copy) * var(--t-very-dark-adjust));
+        --t-neutral-color-l: calc(var(--t-neutral-color-l-copy) * var(--t-very-dark-adjust));
+    }
+}
+/**/

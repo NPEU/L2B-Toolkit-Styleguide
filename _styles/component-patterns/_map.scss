@@ -1,0 +1,105 @@
+/*
+    Map
+    ===
+*/
+
+$component-namespace: c- !default;
+$js-map-namespace: js- !default;
+
+$map-heights: (
+    300,
+    500
+) !default;
+
+/**/
+
+.#{$js-map-namespace}map {
+    .#{$component-namespace}map {
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        background: transparent;
+
+        & > div[id] {
+            display: flex;
+
+            border-radius: $s__sz-s;
+
+            &:hover,
+            &:active,
+            &:focus {
+                box-shadow: $focus-shadow;
+            }
+        }
+
+        & > div[id],
+        & > div[id] > div {
+            width: 100%;
+            //height: 100%;
+
+            flex: 1 0 auto;
+        }
+
+        & .leaflet-container {
+            border-radius: $s__sz-s;
+
+            font-size: 1.2rem;
+        }
+
+        // Fix map links inheriting styles:
+
+        & .leaflet-container a[href] {
+            background-color: transparent;
+            margin-bottom: 0;
+            border-bottom: 0;
+            color: #0078A8 !important;
+
+            &:hover,
+            &:active,
+            &:focus {
+                color: #002b41 !important;
+            }
+        }
+
+        & .leaflet-container .leaflet-bar a[href] {
+            background-color: #fff;
+            color: #000 !important;
+
+            &:hover,
+            &:active,
+            &:focus {
+                background-color: #f4f4f4 !important;
+            }
+        }
+
+        /*.#{$component-namespace}map .leaflet-control-zoom.leaflet-bar.leaflet-control {
+            padding-bottom: 2px;
+        }*/
+    }
+}
+
+@each $height in $map-heights {
+    .js-map .#{$component-namespace}map.#{$component-namespace}map--#{$height} > div,
+    .js-map .#{$component-namespace}map.#{$component-namespace}map--#{$height} > div > div {
+        min-height: #{$height}px;
+    }
+}
+
+
+// Add a border radius to non-bespoke maps:
+.#{$js-map-namespace}map {
+
+    .modstyle_bespoke--wrapper > .#{$component-namespace}map {
+
+        & > div[id] {
+            border-radius: 0;
+        }
+
+        & .leaflet-container {
+            border-radius: 0;
+        }
+    }
+}

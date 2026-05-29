@@ -1,0 +1,212 @@
+/*
+    Badge
+    =====
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+@mixin emit() {
+    $__SEL: #{cfg.base("component-namespace")}badge;
+
+    #{$__SEL} {
+        /*
+            1. For positioned pseudo elements, e.g. External indicator.
+            2. Extra qualification to override StartCSS a[href] selectors.
+        */
+        &#{&} {
+            display: inline-block;
+            vertical-align: middle;
+
+            position: relative; /* [1] */
+
+
+            border: 0;
+            padding: 0;
+            margin: 0;
+        }
+
+            svg {
+                max-width: 100%;
+            }
+
+            img[src] { /* [2] */
+
+                /*
+                    1. This is to provide positioning context for the ::after pseudo-element.
+                    2. This is so a broken image is still 100%.
+                    3. -- Center in container. -- don't think this is necessary until find example
+                    breaks IE11 so need to override it below if keeping.
+                */
+
+                position: relative; /* [1] */
+
+                display: block; /* [2] */
+
+                max-width: 100%;
+
+                border-style: none;
+
+                background-color: transparent;
+
+                /* margin: 0 auto; /* [3] */
+                margin: 0;
+                padding: 0;
+
+                &:hover {
+                    margin: 0;
+                    padding: 0;
+                }
+
+            }
+
+        &#{&}--limit-height,
+        &#{&}--limit-height--8 {
+            img {
+                max-height: 8rem;
+            }
+        }
+
+        &#{&}--limit-height--4 {
+            img {
+                max-height: 4rem;
+            }
+        }
+
+        &#{&}--limit-height--6 {
+            img {
+                max-height: 6rem;
+            }
+        }
+
+        &#{&}--limit-height--10 {
+            img {
+                max-height: 10rem;
+            }
+        }
+
+        &#{&}--limit-height--12 {
+            img {
+                max-height: 12rem;
+            }
+        }
+
+
+        &#{&}--limit-height--m {
+            img {
+                max-height: var(--sz-m);
+            }
+        }
+
+        &#{&}--limit-height--l {
+            img {
+                max-height: var(--sz-l);
+            }
+        }
+
+        &#{&}--limit-height--xl {
+            img {
+                max-height: var(--sz-xl);
+            }
+        }
+
+        &#{&}--limit-height--xxl {
+            img {
+                max-height: var(--sz-xxl);
+            }
+        }
+
+
+        //&#{&}--small {
+        //    height: 2em;
+        //    width: 2em;
+
+        //    & img {
+        //        width: 100%;
+        //        height: 100%;
+        //    }
+        //}
+
+
+        //&#{&}--page-brand img {
+        //    display: block;
+        //    margin: 0 auto;
+        //    max-height: 8.4rem;
+        //}
+
+        //&#{&}--primary-logo {
+        //    // Nothing needed.
+        //}
+    }
+
+
+    a[href]#{$__SEL}#{$__SEL} {
+
+        text-decoration: none;
+
+        &:hover,
+        &:active,
+        &:focus,
+        &:focus-within {
+            background-color: #fff;
+            border: 0;
+            box-shadow: cfg.tokens("outline-shadow");
+
+            & img {
+                box-shadow: none;
+            }
+        }
+
+        & img,
+        & img:hover {
+            border: 0;
+        }
+
+    }
+
+    a[href]#{$__SEL}#{$__SEL}--primary-logo {
+        &:hover,
+        &:active,
+        &:focus,
+        &:focus-within {
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 var(--sz-xs) rgba(255, 255, 255, 0.2);
+            outline-color: rgba(0, 0, 0, 0.2);
+            outline-style: solid;
+            outline-width: var(--sz-xxs);
+            outline-offset: var(--sz-xs);
+        }
+
+        & svg {
+            fill: #fff;
+        }
+    }
+
+
+    // Remove StartCSS external indicator:
+    a[href][rel~="external"]#{$__SEL}#{$__SEL}::after {
+        display: none;
+    }
+
+
+    a[href][rel~="external"]#{$__SEL}#{$__SEL} {
+        padding-right: 0;
+        background-image: none;
+    }
+
+    a[href][rel~="external"]#{$__SEL}#{$__SEL}:hover::after,
+    a[href][rel~="external"]#{$__SEL}#{$__SEL}:active::after,
+    a[href][rel~="external"]#{$__SEL}#{$__SEL}:focus::after {
+        display: block;
+        content: "";
+        position: absolute;
+        right: -0.4em;
+        top: -0.4em;
+        width: 0.6em;
+        height: 0.6em;
+        display: block;
+        margin: 0;
+        opacity: 0.7;
+        background: linear-gradient(45deg, transparent 50%, currentColor 50%);
+    }
+
+}

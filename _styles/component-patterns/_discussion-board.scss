@@ -1,0 +1,53 @@
+/*
+    Discussion Baord
+    ================
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+$__SEL: #{cfg.base("component-namespace")}discussion-board;
+@mixin emit() {
+    #{$__SEL} {
+
+        $self: &;
+
+        //&#{&} {
+        //
+        //}
+
+
+        #{$self}__post {
+            #{$self}__post-title {
+                font-size: 1.2em;
+
+                border-bottom: 1px solid var(--base-ui-color-light);
+                padding-block-end: calc(var(--sz-s) - 1px);
+                margin-block-end: var(--sz-s);
+            }
+
+
+            #{$self}__post-body {
+                border-inline-start: var(--sz-s) solid var(--base-ui-color-light);
+                padding-inline-start: var(--sz-s);
+                background: #fff;
+                padding: var(--sz-s);
+            }
+
+            //#{$self}__post__info-block {
+
+            //    margin: 0;
+            //    display: inline-flex;
+            //    flex-wrap: wrap;
+            //    gap: var(--sz-s);
+
+            //    & > * {
+            //        flex: 1 0 auto;
+            //        margin: 0;
+            //    }
+            //}
+        }
+
+
+    }
+
+}

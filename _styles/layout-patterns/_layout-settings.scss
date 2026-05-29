@@ -1,0 +1,51 @@
+/*
+    Base Layout Settings
+    ===========
+*/
+@use "../settings" as project;
+@use "sass:math";
+
+$layout-namespace: "l-" !default;
+$layout-spacing-unit: 2rem !default;
+$layout-main-breakpoint: project.$main-breakpoint;
+
+$layout-bases: (
+    15,
+    20,
+    25,
+    30,
+    35
+) !default;
+
+$layout-limits: (
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60
+) !default;
+
+@function spacing-unit($multiplier: 1) {
+    @return $layout-spacing-unit * $multiplier;
+}
+
+@function spacing-xs() {
+    @return math.div($layout-spacing-unit, 4);
+}
+
+@function spacing-s() {
+    @return math.div($layout-spacing-unit, 2);
+}
+
+@function spacing-l() {
+    @return $layout-spacing-unit * 2;
+}
+
+@function spacing-xl() {
+    @return $layout-spacing-unit * 4;
+}

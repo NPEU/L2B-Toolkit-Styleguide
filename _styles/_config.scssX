@@ -1,0 +1,21 @@
+// StartCSS/scss/_config.scss
+/*@use "sass:map";
+
+$startcss-defaults: (
+  "base": (
+    "namespace": "",
+    "ui-color": #5d4777,
+  ),
+  "elements": (
+    "anchor-add-external-link-indicator": false,
+    "anchor-line-width": 0.0625em,
+  ),
+) !default;
+
+$startcss-overrides: () !default;
+
+$startcss-config: map.deep-merge($startcss-defaults, $startcss-overrides);
+
+@function get($keys...) {
+  @return map.get($startcss-config, $keys...);
+}*/

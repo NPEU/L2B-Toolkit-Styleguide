@@ -1,0 +1,28 @@
+/*
+    Disclosure
+    ==========
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+@mixin disclosure {
+    --background-color: var(--color-neutral-lightest);
+    background: var(--background-color);
+
+
+    border: 0;
+    border-radius: calc(var(--base-border-radius) * 2);
+    padding-inline-start: var(--sz-l);
+}
+
+@mixin emit() {
+    #{cfg.base("component-namespace")}disclosure {
+        &#{&} {
+            @include disclosure();
+        }
+    }
+
+    .blockstext-container.blockstext-container details {
+        @include disclosure();
+    }
+}

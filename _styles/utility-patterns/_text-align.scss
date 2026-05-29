@@ -1,0 +1,28 @@
+/*
+    Text Align
+    ==========
+
+    @To Do: allow for responsive variations?
+
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+
+@mixin emit() {
+    #{cfg.base("utility-namespace")}text-align--left {
+        text-align: left !important;
+        justify-content: flex-start;
+    }
+
+    #{cfg.base("utility-namespace")}text-align--center {
+        text-align: center !important;
+        justify-content: center;
+    }
+
+    #{cfg.base("utility-namespace")}text-align--right {
+        text-align: right !important;
+        justify-content: flex-end;
+    }
+}
+

@@ -1,0 +1,20 @@
+/*
+    System Messages
+    ===============
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+@mixin emit() {
+    #{cfg.base("component-namespace")}system-message {
+        &#{&}#{&} {
+            position: relative;
+
+            padding: var(--sz-m);
+            position: relative;
+            border: 0;
+            margin-inline: clamp(2.4rem, 4vw, 6rem);
+            margin-block: var(--sz-m);
+        }
+    }
+}

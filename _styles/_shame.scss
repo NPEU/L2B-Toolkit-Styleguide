@@ -1,0 +1,550 @@
+@use "../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+@use "settings" as project;
+@use "sass:map";
+
+
+@mixin emit() {
+
+    #{cfg.base("namespace")}main {
+        margin: 0;
+    }
+
+
+    #{cfg.base("namespace")}img[height="80"] {
+        height: 80px;
+        width: auto;
+    }
+
+    #highlighter-start,
+    #highlighter-end {
+        display: none;
+    }
+
+    .elastipad.elastipad {
+        padding-inline: clamp(2.4rem, 4vw, 6rem);
+    }
+
+
+
+
+
+    [class*="d-background"] {
+        --background-color: var(--base-ui-color);
+        background: var(--background-color);
+    }
+
+    .d-background--dark {
+        --background-color: var(--base-ui-color-dark);
+    }
+
+    .d-background--darker {
+        --background-color: var(--base-ui-color-darker)
+    }
+
+    .d-background--darkest {
+        --background-color: var(--base-ui-color-darkest)
+    }
+
+    .d-background--light {
+        --background-color: var(--base-ui-color-light)
+    }
+
+    .d-background--lighter {
+        --background-color: var(--base-ui-color-lighter)
+    }
+
+    .d-background--lightest {
+        --background-color: var(--base-ui-color-lightest);
+    }
+
+
+    @each $color, $values in project.$colors {
+
+        .t-#{$color} {
+            &.d-background,
+            &.c-billboard > .blockssvg-container,
+            & .c-cta[href].c-cta[href] {
+                --background-color: var(--color-#{$color});
+            }
+
+            & .c-cta[href].c-cta[href]:hover,
+            & .c-cta[href].c-cta[href]:active {
+                --background-color: var(--color-#{$color}-dark);
+            }
+
+            &.d-background--dark {
+                --background-color: var(--color-#{$color}-dark);
+            }
+
+            &.d-background--darker {
+                --background-color: var(--color-#{$color}-darker);
+            }
+
+            &.d-background--darkest {
+                --background-color: var(--color-#{$color}-darkest);
+            }
+
+            &.d-background--light {
+                --background-color: var(--color-#{$color}-light);
+            }
+
+            &.d-background--lighter {
+                --background-color: var(--color-#{$color}-lighter);
+            }
+
+            &.d-background--lightest {
+                --background-color: var(--color-#{$color}-lightest);
+            }
+
+        }
+
+    }
+
+
+    .d-border--thick {
+        border: 0.2rem solid var(--base-ui-color);
+    }
+
+    .d-border--top--thick {
+        border-top: 0.2rem solid var(--base-ui-color);
+    }
+
+    .d-border--rounded.d-border--rounded {
+        border-radius: var(--base-border-radius);
+    }
+
+    .d-border--leaf.d-border--leaf {
+        border-top-left-radius: 3em;
+        border-bottom-right-radius: 3em;
+    }
+
+    .u-separator {
+        display: none;
+    }
+
+
+    .l-balance.l-balance {
+        display: block;
+        text-wrap-style: balance;
+
+        margin: 0;
+        padding-block: var(--sz-s);
+
+        & > * {
+            display: inline-flex;
+            margin: var(--sz-s) var(--sz-m);
+        }
+    }
+
+
+
+    .l-layout--blocks--collection {
+        padding-inline: 4cqw;
+    }
+
+    .l-layout--blocks--collection > .l-layout--blocks-grid__block,
+    .l-layout--blocks--collection > .l-layout--blocks-grid__block > .blocks-container {
+        padding: 0;
+    }
+
+    .l-layout--blocks--collection > .l-layout--blocks-grid__block > .blocks-container,
+    .l-layout--blocks--collection > .l-layout--blocks-grid__block > .blocks-container > * {
+        height: 100%;
+    }
+
+
+
+    #{cfg.base("component-namespace")}billboard {
+        &#{&} {
+            padding: 0;
+
+
+            & > .blockssvg-container {
+                aspect-ratio: 3 / 1;
+                background-color: var(--background-color);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                margin-inline: calc(clamp(2.4rem, 4vw, 6rem) * -1);
+
+                @container grid-wrap (width > #{project.$main-breakpoint}) {
+                    & {
+                        aspect-ratio: 2 / 1;
+                        margin-inline: calc(clamp(2.4rem, 4vw, 6rem) * -1 - 2.4rem) 0;
+                    }
+                }
+
+
+                & > p {
+                    padding: var(--sz-s);
+                    height: 100%;
+                    display: flex;
+                    justify-content: stretch;
+
+                    & > svg {
+                        flex: 1 1 auto;
+                        fill: var(--color);
+                        width: auto;
+                        opacity: 0.9;
+                    }
+                }
+            }
+
+
+        }
+    }
+
+    .c-note.c-note .blockscta-container {
+        font-size: 1.2em;
+
+        --background-color: var(--base-ui-color-lightest);
+        background-color: var(--background-color);
+        border-radius: calc(var(--base-border-radius) * 2);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--sz-m);
+
+        & > span {
+            flex: 1 0 auto;
+            height: auto;
+            max-width: 100%;
+        }
+    }
+
+
+
+    img[src="/images/thumbnails/L2B-Toolkit-Graphic-v2-only.png"] {
+        border-radius: 100%;
+    }
+
+    .longform-content {
+        max-width: 110ch;
+    }
+
+
+    .panel {
+        --background-color: var(--base-ui-color-lightest);
+        background-color: var(--background-color);
+        border-radius: var(--base-border-radius);
+        padding: var(--sz-m);
+
+        max-width: 80ch;
+        margin-inline: auto;
+    }
+
+    .user-form {
+        max-width: 80ch;
+        margin-inline: auto;
+        position: relative;
+        z-index: 1;
+    }
+
+    /*
+        1. The `px` is essential here, or the calc() doesn't work and the padding disappears.
+    */
+    .user-form fieldset {
+        --fieldset-border-width: 0px; /* [1] */
+        --background-color: var(--base-ui-color-lightest);
+        background-color: var(--background-color);
+        border-radius: var(--base-border-radius);
+    }
+
+    .user-form input:not([type="checkbox"]):not([type="radio"]) {
+        width: 100%;
+    }
+
+
+
+    html[lang] input[type="checkbox"],
+    html[lang] input[type="radio"] {
+        position: relative;
+
+        display: inline-block;
+
+        width: 1.2em;
+
+        height: 1.2em;
+        min-height: auto; /* 1 */
+        min-height: initial; /* 1 */
+
+        -webkit-appearance: none;
+    }
+
+    html[lang] input[type="radio"] {
+        border-radius: 50%;
+    }
+
+    html[lang] input[type="radio"]:checked {
+        background-image: radial-gradient(ellipse at center, currentColor 0%, currentColor 35%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    }
+
+    html[lang] input[type="checkbox"]:checked::after {
+        content: "";
+        display: inline-block;
+        width: 0.6em;
+        height: 0.3em;
+        border: solid currentColor;
+        border-width: 0 0 0.125em 0.125em;
+
+        position: absolute;
+        left: 50%;
+        top: 50%;
+
+        transform: translate(-50%, -70%) rotate(-50deg);
+    }
+
+
+
+
+    .c-panel {
+        padding: var(--sz-m);
+    }
+
+
+    #cookie_notice {
+        position: fixed;
+        width: 100%;
+        left: 0;
+        bottom: 0;
+        z-index: 2000;
+        opacity: 1;
+        -webkit-transition: opacity 1s ease 0s, z-index 1s ease 1s;
+        transition: opacity 1s ease 0s, z-index 1s ease 1s;
+    }
+    #cookie_notice fieldset {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        padding: 2.4rem;
+        margin: 0;
+        background-color: #000;
+        color: #fff;
+        border: 0;
+    }
+
+    #cookie_notice[data-close=true] {
+        opacity: 0;
+        z-index: 0;
+    }
+
+    #cookie_notice .cookie_notice__message {
+        flex-basis: 80%;
+        flex-grow: 1;
+        padding: 0;
+        margin: 1.2rem 0;
+    }
+
+    #cookie_notice .cookie_notice__message a[href] {
+        color: white;
+    }
+
+    #cookie_notice .cookie_notice__message a[href]:hover,
+    #cookie_notice .cookie_notice__message a[href]:active,
+    #cookie_notice .cookie_notice__message a[href]:focus {
+        color: #cccccc;
+    }
+
+    #cookie_notice .cookie_notice__action {
+        flex-grow: 1;
+        text-align: right;
+        padding-left: 2.4rem;
+        margin: 1.2rem 0;
+    }
+
+
+
+
+    html[lang] .close-button {
+        display: inline-block;
+        overflow: visible;
+        --background-color: rgba(0,0,0,0);
+        background-color: var(--background-color);
+
+        font-size: inherit;
+        font-family: inherit;
+        vertical-align: middle;
+        text-transform: none;
+        cursor: pointer;
+        -ms-touch-action: manipulation;
+        touch-action: manipulation;
+        -webkit-appearance: none;
+        border: 0;
+        padding: .6rem;
+        min-height: auto;
+        line-height: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        margin: 0;
+        border-radius: 0;
+        opacity: 1;
+
+        & svg {
+            --background-color: #fff;
+        }
+
+        &:hover, &:active {
+            --background-color: rgba(0,0,0,0.1);
+        }
+    }
+
+    .opt-out-iframe {
+        border-radius: var(--base-border-radius);
+        padding: var(--sz-m);
+        --background-color: var(--base-ui-color-lightest);
+        background-color: var(--background-color);
+
+        & iframe {
+            border: 0;
+        }
+    }
+
+
+    .text-group {
+        display: inline-block;
+    }
+}
+
+
+
+
+/*
+
+.ff-width-100--40--33-333 {
+    width: 100%;
+}
+
+.ff-width-100--40--33-333 {
+    width: 100%;
+}
+
+@container (width > 40em) {
+    .ff-width-100--40--33-333 {
+        width: calc(33.33% - (var(--g) * 2));
+    }
+}
+
+
+
+// I don't appear to be using a global word break thing but I see problems with DD's when error messages are produced (for example).
+// Trying this out as a fix:
+/*
+dd {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+*/
+
+// Needed this fo Baby OSCAR card list with one card:
+// https://www.npeu.ox.ac.uk/baby-oscar
+/*
+.auto-margin {margin-left: auto !important; margin-right: auto !important;}
+*/
+
+// Need to sort this out in the Fallback pattern.
+/*
+.dropdown,
+.nav-bar__item,
+.nav-bar__link {
+    position: relative;
+}
+
+.nav-bar__item a,
+.nav-bar__item span {
+    position: relative;
+}
+
+.nav-bar__item--current > a::before,
+.sub-nav__item--current > a::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    opacity: 0.4;
+}
+
+
+.nav-bar__item--current > a:hover::before,
+.nav-bar__item--current > a:active::before,
+.nav-bar__item--current > a:focus::before,
+.sub-nav__item--current > a:hover::before,
+.sub-nav__item--current > a:active::before,
+.sub-nav__item--current > a:focus::before {
+    display: none;
+}
+
+
+.search-form .search-form__field.search-form__field {
+    border-radius: 50px 0 0 50px;
+    padding-left: 0.5em;
+}
+*/
+
+// So the current margin approach falls over a bit when there are hidden elements as the first or
+// last child of a container. E.g. Research filter form.
+// Attempt to correct these edge cases here: (note we can't do "one before last script element")
+/*script:first-child + * {
+    margin-top: 0;
+}
+*/
+// Filterability uses 'hidden' to hide unmatched items in the results list, but it's a weak selector
+// and easily overridden (e.g. Research page cards are in `li.l-box` which declares `display block`
+// and overrides the hidden attribute.
+// I don't want to use `!important` in StartCSS as I'm sure there are patterns that override the
+// hidden attribute for fallback purposes, so I'm having to scope it here. Filterability doesn't
+// have any stylesheet, so I'll have to think about how to incorporate this there.
+/*[filterable_item][hidden] {
+    display: none !important;
+}
+*/
+
+// Fix IE11 icons:
+/*
+svg[width="20"][height="20"] {
+    width: 1.25em;
+    height: 1.25em;
+}
+*/
+
+
+/*
+#highlighter-end,
+#highlighter-start {
+    display: none;
+}
+*/
+/*---------------------*/
+
+// For use on PRU homepage - not sure where this best fits in.
+/*
+.video-center.video-center.video-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #333;
+}
+*/
+/*---------------------*/
+
+
+/*---------------------*/
+/*
+// Better visibility for dropdowns (esp. single-item ones).
+.nav-bar.js-cmr--wide .nav-bar__main .dropdown__area {
+    border: $s__sz-xs solid rgba(255,255,255,.7);
+    border-top-width: 0;
+    margin-left: -$s__sz-xs;
+}
+*/
+/*---------------------*/
+

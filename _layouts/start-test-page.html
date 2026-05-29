@@ -1,0 +1,394 @@
+---
+layout: structure--start
+ie11: false
+startcss: true
+icons_file: start-icons.html
+base_href: http://localhost:4008/
+head_stylesheets: ['css/testing.css']
+head_style: |
+
+    :root {
+        /*--base-ui-color: #2F4F4F;*/
+        /*--caption-color: darkslateblue;
+        --caption-color--text: #fff;*/
+    }
+
+    /* These could be generated server-side if we wanted to support older browsers: */
+    /*@supports not (background-color: color-mix(in lab, red, black 50%)) {
+
+        :root {
+            --base-ui-color-lightest: #DDD7E2;
+            --base-ui-color-lighter:  #BDB1C6;
+            --base-ui-color-light:    #9D8CAB;
+            --base-ui-color-dark:     #4C395E;
+            --base-ui-color-darker:   #3A2C46;
+            --base-ui-color-darkest:  #282030;
+        }
+    }
+
+    @supports not (color: oklch(from red l c h)) {
+        :root {
+            --base-ui-color-lightest--text: var(--color);
+            --base-ui-color-lighter--text:  var(--color);
+            --base-ui-color-light--text:    var(--color);
+            --base-ui-color--text:          var(--color--inverse);
+            --base-ui-color-dark--text:     var(--color--inverse);
+            --base-ui-color-darker--text:   var(--color--inverse);
+            --base-ui-color-darkest--text:  var(--color--inverse);
+        }
+    }*/
+
+
+
+    /*
+        Make the outlines fit to the grid for testing only.
+    */
+    h1,h2,h3,h4,h5,h6 {
+        overflow-y: hidden;
+    }
+
+    /* Handling long words */
+
+    * {
+        /* These are technically the same, but use both */
+        /*overflow-wrap: break-word;*/
+        /*word-wrap: break-word;
+
+        /*-ms-word-break: break-all;
+        /* This is the dangerous one in WebKit, as it breaks things wherever */
+        /*word-break: break-all; this applies on FF and isn't what we want. */
+        /* Instead use this non-standard one: */
+        /*word-break: break-word;*/
+
+
+        word-break: break-word;
+        word-wrap: break-word;
+
+
+        /* Adds a hyphen where the word breaks, if supported (No Blink) */
+        -ms-hyphens: auto;
+        -moz-hyphens: auto;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+
+    table * {
+        word-break: normal;
+        word-wrap: normal;
+    }
+
+
+    /* Colors */
+    #colours > p {
+        padding: var(--base-rem-space-unit);
+        background-color: currentColor;
+        background-color: var(--background-color);
+    }
+
+    @supports not (color: oklch(from red l c h)) {
+        #colours > p:first-child {
+            --color: var(--base-ui-color-lightest--text);
+        }
+
+        #colours > p:nth-child(2) {
+            --color: var(--base-ui-color-lighter--text);
+        }
+
+        #colours > p:nth-child(3) {
+            --color: var(--base-ui-color-light--text);
+        }
+
+        #colours > p:nth-child(4) {
+            --color: var(--base-ui-color--text);
+        }
+
+        #colours > p:nth-child(5) {
+            --color: var(--base-ui-color-dark--text);
+        }
+
+        #colours > p:nth-child(6) {
+            --color: var(--base-ui-color-darker--text);
+        }
+
+        #colours > p:last-child {
+            --color: var(--base-ui-color-darkest--text);
+        }
+    }
+
+
+    /* Sizes */
+
+    #sizes > p > span {
+        display: inline-block;
+        margin-right: 1em;
+        outline: 2px solid transparent;
+        background-color: var(--base-ui-color);
+        height: var(--sz-s);
+        width: var(--width, var(--sz-m));
+    }
+
+
+    .tb-baseline main {
+        --line-color: rgba(0, 0, 0, 0.2);
+
+        background-color: #fff;
+
+        background-repeat: repeat;
+        background-image: linear-gradient(var(--line-color) .1rem, transparent .1rem);
+        background-size: 100% 1.2rem;
+
+        /*
+        background-size: 1px 1.2rem;
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 6%, transparent 6%, transparent 100%);
+        */
+        /* Chrome 26, Firefox 16+, IE 10+, Opera 12.50+ */
+
+
+    }
+
+    .tb-outlines h1, .tb-outlines h2, .tb-outlines h3, .tb-outlines h4, .tb-outlines h5, .tb-outlines h6,
+    .tb-outlines p, .tb-outlines ul, .tb-outlines ol, .tb-outlines li,
+    .tb-outlines dl, .tb-outlines dt, .tb-outlines dd,
+    .tb-outlines figcaption,
+    .tb-outlines address,
+    .tb-outlines article, .tb-outlines aside, .tb-outlines section, .tb-outlines nav {
+        background: rgba(0,0,0,0.05);
+        outline: 0.1rem dashed rgba(0,0,0,0.2);
+    }
+
+    /*.tb-outlines article, .tb-outlines aside, .tb-outlines section, .tb-outlines nav {
+        outline: 1px dotted #f00;
+    }*/
+
+    .tb-media-height img,
+    .tb-media-height video {
+        height: 12rem !important;
+        max-height: none !important;
+        width: auto !important;
+    }
+    .tb-media-height audio {
+        height: 6rem !important;
+    }
+
+
+    .tb-wide-table figure table {
+        min-width: 100rem;
+    }
+
+    .tb-toolbox {
+        padding: 0.5em;
+        background: rgba(255,255,255,0.6);
+        color: #222;
+        position: fixed;
+        z-index: 999;
+        bottom: 0;
+        left: 0;
+        font-size: 0.8em;
+        line-height: 1.5;
+    }
+
+    .tb-toolbox * {
+        color: inherit;
+    }
+
+
+    .tb-toolbox:hover {
+        background: rgba(255,255,255,0.8);
+    }
+
+    .tb-toolbox input {
+        vertical-align: middle;
+        margin: 0;
+        min-height: none;
+        -webkit-transform: none;
+            -ms-transform: none;
+                transform: none;
+    }
+
+    .tb-toolbox label {
+        font-weight: normal;
+        vertical-align: middle;
+    }
+
+body_end_script: |
+    // Attempt at building a browser-info display tool:
+    window.onload = (function(onload) {
+        return function(event) {
+            onload && onload(event);
+
+            var browser_info = {
+                'User agent': navigator.userAgent,
+                'Device pixel ratio': window.devicePixelRatio,
+                'Viewport width': document.documentElement.clientWidth,
+                'Viewport height': document.documentElement.clientHeight,
+                'Device width': window.screen.availWidth,
+                'Device height': window.screen.availHeight
+            };
+
+            var browser_info_table = document.getElementById('browser_info');
+            var browser_info_body  = browser_info_table.tBodies[0];
+            var row, cell1, cell2, i;
+            browser_info_body.deleteRow(0);
+
+            for (i in browser_info) {
+                row   = browser_info_body.insertRow(-1);
+                cell1 = row.insertCell(-1);
+                cell1.innerHTML = i;
+                cell2 = row.insertCell(-1);
+                cell2.innerHTML = browser_info[i];
+            }
+        }
+    }(window.onload));
+
+    /*-- Test pages only: --------------------------------------------------------*/
+    /* Functions */
+    function ready(fn) {
+        if (document.readyState != 'loading'){
+            fn();
+        } else {
+            document.addEventListener('DOMContentLoaded', fn);
+        }
+    }
+
+    function hasClass(el, className) {
+        if (el.classList) {
+            var r = el.classList.contains(className);
+        } else {
+            var r = new RegExp('(^| )' + className + '( |$)', 'gi').test(el.className);
+        }
+        return r;
+    }
+
+    function toggleClass(el, className) {
+        if (el.classList) {
+            el.classList.toggle(className);
+        } else {
+            var classes = el.className.split(' ');
+            var existingIndex = classes.indexOf(className);
+
+            if (existingIndex >= 0) {
+                classes.splice(existingIndex, 1);
+            } else {
+                classes.push(className);
+            }
+            el.className = classes.join(' ');
+        }
+
+    }
+
+    function preprend(parent, el) {
+        parent.insertBefore(el, parent.firstChild);
+    }
+    /**/
+
+    /* Add toolbox: */
+    ready(function(){
+        var $body = document.querySelectorAll('body')[0];
+        var $main = document.querySelectorAll('main')[0];
+        console.log($body);
+        var toolbox = document.createElement('div');
+        toolbox.id = 'toolbox';
+        toolbox.className = 'tb-toolbox';
+        var tools = [
+            '<input type="checkbox" checked id="toggleBaseline"' + (hasClass($body, 'tb-baseline') ? ' checked' : '') + ' "> ',
+            '<label for="toggleBaseline">Baseline grid</label><br>',
+            '<input type="checkbox" checked id="toggleOutlines"' + (hasClass($body, 'tb-outlines') ? ' checked' : '') + ' "> ',
+            '<label for="toggleOutlines">Outline elements</label><br>',
+            '<input type="checkbox" id="toggleMediaHeight"' + (hasClass($body, 'tb-img-height') ? ' checked' : '') + ' "> ',
+            '<label for="toggleMediaHeight">Force media height</label><br>',
+            '<input type="checkbox" id="forceWideTable"' + (hasClass($body, 'tb-wide-table') ? ' checked' : '') + ' "> ',
+            '<label for="forceWideTable">Force wide table</label><br>',
+            '<label for="maxMainWidth">Max main width:</label><br>',
+            '<input type="text" id="maxMainWidth" />',
+        ];
+        //toolbox.innerHtml = tools.join("\n");
+        preprend($body, toolbox);
+        var $toolbox = document.querySelectorAll('#toolbox')[0];
+        $toolbox.innerHTML = tools.join("\n");
+
+        var $toggleBaseline  = document.querySelectorAll('#toggleBaseline')[0];
+        var $toggleOutlines  = document.querySelectorAll('#toggleOutlines')[0];
+        var $toggleMediaHeight = document.querySelectorAll('#toggleMediaHeight')[0];
+        var $forceWideTable  = document.querySelectorAll('#forceWideTable')[0];
+        var $maxMainWidth    = document.querySelectorAll('#maxMainWidth')[0];
+
+        // Set default values:
+        $maxMainWidth.value = getComputedStyle($main)['maxWidth'];
+
+        // Add event handlers:
+        $toggleBaseline.addEventListener('change', function(){
+            toggleClass($body, 'tb-baseline');
+        });
+
+        $toggleOutlines.addEventListener('change', function(){
+            toggleClass($body, 'tb-outlines');
+        });
+
+        $toggleMediaHeight.addEventListener('change', function(){
+            toggleClass($body, 'tb-media-height');
+        });
+
+        $forceWideTable.addEventListener('change', function(){
+            toggleClass($body, 'tb-wide-table');
+        });
+
+        $maxMainWidth.addEventListener('change', function(){
+            $main.style.maxWidth = $maxMainWidth.value;
+        });
+
+        toggleClass($body, 'tb-baseline');
+        toggleClass($body, 'tb-outlines');
+
+
+        /*
+        $("#toggleBaseline").change(function(){
+            $("body").toggleClass('baseline-grid');
+        });
+        $("#toggleHeadingBg").change(function(){
+            $("body").toggleClass('heading-background');
+        });
+        $("#toggleSectionBg").change(function(){
+            $("body").toggleClass('section-background');
+        });*/
+    });
+
+    /*
+    Add margins to 'off-grid' elements to maintain vertical rhythm.
+    Note we're assuming the only 'off-grid' elements -- `pre`, `img`, `video` -- will be contained
+    within `figure`s.
+    We also assume (know) that figures have a 1.5rem bottom margin, and we don't use top margins, so we
+    should be safe to _reduce_ the bottom margin by enough to restore grid alignment.
+    *//*
+    window.onload = (function(onload) {
+        return function(event) {
+            onload && onload(event);
+
+            //var $root = document.querySelectorAll(':root')[0];
+            var $body = document.querySelectorAll('body')[0];
+            var $main   = document.querySelectorAll('main')[0];
+            var figures = $main.querySelectorAll('figure');
+
+            var grid_size = getComputedStyle($body)['line-height'];
+            var grid_unit = parseInt(grid_size, 10) / 2;
+
+            console.log(grid_size, grid_unit);
+
+            figures.forEach(function(item, i){
+                //console.log(item, (item.offsetHeight / grid_unit - Math.floor(item.offsetHeight / grid_unit)) );
+                //var val = grid_unit + (grid_size * (item.offsetHeight / grid_unit - Math.floor(item.offsetHeight / grid_unit))) + 'rem';
+                var diff = item.offsetHeight / grid_unit - (Math.floor(item.offsetHeight / grid_unit));
+                console.log(diff);
+                if (diff > 0) {
+                    var diff_px = (grid_unit * 2 - (grid_unit * diff));
+                    console.log(diff_px);
+                    item.style.marginBottom = diff_px + 'px';
+                }
+
+
+                //item.style.marginBottom = grid_unit + (grid_size * (item.offsetHeight / grid_unit - Math.floor(item.offsetHeight / grid_unit))) + 'rem';
+            });
+        }
+    }(window.onload));*/
+---
+
+{{ content }}

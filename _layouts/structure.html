@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-gb" class="env-development">
+<head>
+    {% capture ignore %}
+
+    {% if layout.cut %}
+        {% assign cut = layout.cut %}
+    {% else %}
+        {% assign cut = "prm" %}
+    {% endif %}
+
+    {% assign cut_file = "cut-" | append: cut | append: ".html" %}
+
+
+
+    {% if layout.head_stylesheets.first and page.head_stylesheets.first %}
+        {% assign head_stylesheets = layout.head_stylesheets | concat: page.head_stylesheets %}
+    {% elsif layout.head_stylesheets.first %}
+        {% assign head_stylesheets = layout.head_stylesheets %}
+    {% elsif page.head_stylesheets.first %}
+        {% assign head_stylesheets = page.head_stylesheets %}
+    {% else %}
+        {% assign head_stylesheets = false %}
+    {% endif %}
+
+
+    {% if layout.head_style != false and page.head_style != false %}
+        {% assign head_style = layout.head_style | append: page.head_style %}
+    {% elsif layout.head_style != false %}
+        {% assign head_style = layout.head_style %}
+    {% elsif page.head_style != false %}
+        {% assign head_style = page.head_style %}
+    {% else %}
+        {% assign head_style = false %}
+    {% endif %}
+
+
+    {% if layout.head_scripts.first and page.head_scripts.first %}
+        {% assign head_scripts = layout.head_scripts | concat: page.head_scripts %}
+    {% elsif layout.head_scripts.first %}
+        {% assign head_scripts = layout.head_scripts %}
+    {% elsif page.head_scripts.first %}
+        {% assign head_scripts = page.head_scripts %}
+    {% else %}
+        {% assign head_scripts = false %}
+    {% endif %}
+
+
+    {% if layout.body_class != false and page.body_class != false %}
+        {% assign body_class = layout.body_class | append: page.body_class %}
+    {% elsif layout.body_class != false %}
+        {% assign body_class = layout.body_class %}
+    {% elsif page.body_class != false %}
+        {% assign body_class = page.body_class %}
+    {% else %}
+        {% assign body_class = false %}
+    {% endif %}
+
+    {% if layout.icons_file %}
+        {% assign icons_file = layout.icons_file %}
+    {% else %}
+        {% assign icons_file = "start-icons.html" %}
+    {% endif %}
+
+
+    {% if layout.body_end_script != false and page.body_end_script != false %}
+        {% assign body_end_script = layout.body_end_script | append: page.body_end_script %}
+    {% elsif layout.body_end_script != false %}
+        {% assign body_end_script = layout.body_end_script %}
+    {% elsif page.body_end_script != false %}
+        {% assign body_end_script = page.body_end_script %}
+    {% else %}
+        {% assign body_end_script = false %}
+    {% endif %}
+    {% endcapture %}<meta charset="utf-8">
+    <title>{{ page.title }} | {{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+
+
+    {% assign project_data = site.data.projects[page.project] %}
+
+    {% if page.project != false and page.project != "default" %}
+        {% assign project_base_url = page.project | prepend: '/' %}
+    {% elsif page.project_base_url != false %}
+        {% assign project_base_url = page.project_base_url | prepend: '/' %}
+    {% else %}
+        {% assign project_base_url = '' %}
+    {% endif %}
+
+    <!-- Built with Jekyll and Fall-Back patterns -->
+
+    {% if layout.base_href %}
+    <base href="{{ layout.base_href }}">
+    {% endif %}
+
+    <!-- Ultra-light fallback styles for ancient browsers: -->
+    <meta id="css_has_loaded">
+    {% include tfs-1.html %}
+
+    <!-- From here we're cutting off IE9- to stop all kinds of JS and CSS fails. -->
+    <!--[if !IE]><!-->
+
+    {% include tfs-2.html %}
+
+    <!--
+        Accessible font loading. FOUT is a lesser evil than FOIT.
+        (https://keithclark.co.uk/articles/loading-css-without-blocking-render/)
+    -->
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,900&display=swap" rel="stylesheet" media="none" onload="if(media!='all')media='all'">
+
+    <!--
+        https://github.com/Fall-Back/CSS-Mustard-Cut#prm-cut-prefers-reduced-motion
+        Print (Edge doesn't apply to print otherwise)
+        Edge 79+, Chrome 74+, Firefox 63+, Opera 64+, Safari 10.1+, iOS 10.3+, Android 81+
+    -->
+
+    {% include {{ cut_file }} css="css/style.css" %}
+
+    {% if head_stylesheets != false %}
+    {% for stylesheet in head_stylesheets %}
+    {% include {{ cut_file }} css=stylesheet %}
+    {% endfor %}
+    {% endif %}
+
+    {% if head_style != false %}
+    <style>
+        {{ head_style }}
+    </style>
+    {% endif %}
+
+    <!--<script src="/js/script.min.js"></script>-->
+    <!--<script src="/js/script.js"></script>-->
+
+    <!--<![endif]-->
+
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="{{ site.title }}" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    {% comment %}<!--
+    <style>
+        :root {
+            --t-primary-color: #5d4777;
+            --t-primary-color-h: 268;
+            --t-primary-color-s: 25%;
+            --t-primary-color-l: 37%;
+            --t-primary-color-l-copy: 37%;
+
+            --t-secondary-color: #b9975b;
+            --t-secondary-color-h: 353;
+            --t-secondary-color-s: 77%;
+            --t-secondary-color-l: 60%;
+            --t-secondary-color-l-copy: 60%;
+
+            --t-primary-color-l--very-light: 95%;
+            --t-primary-color-l--light: 81%;
+            --t-primary-color-l--dark: 26%;
+            --t-primary-color-l--very-dark: 18%;
+            --t-primary-fore-text-color: var(--t-text-color-inverse);
+
+            --t-secondary-color-l--very-light: 96%;
+            --t-secondary-color-l--light: 86%;
+            --t-secondary-color-l--dark: 37%;
+            --t-secondary-color-l--very-dark: 27%;
+            --t-secondary-fore-text-color: var(--t-text-color-inverse);
+        }
+    </style>
+    -->{% endcomment %}
+
+</head>
+<body id="top" role="document" class="" data-layout="{{ page.layout_name }}">
+
+    {% if layout.icons_file %}
+        {% assign icons_file = layout.icons_file %}
+    {% else %}
+        {% assign icons_file = "svg-icons.html" %}
+    {% endif %}
+    {% include {{ icons_file }} %}
+
+    <div data-hidden="if-css">
+        <fieldset role="presentation">
+            <p>
+                <strong>Notice:</strong> You are viewing an unstyled version of this page. Are you using an older browser? If so, <a href="https://browsehappy.com/?locale=en">please consider upgrading</a>
+            </p>
+        </fieldset>
+    </div>
+
+    <div id="system-message-container" aria-live="polite"></div>
+
+    {{ content }}
+
+    <script>
+        {% if body_end_script != false %}
+        {{ body_end_script }}
+        {% endif %}
+    </script>
+</body>
+</html>

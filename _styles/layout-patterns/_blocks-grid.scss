@@ -1,0 +1,115 @@
+/*
+    Blocks Grid
+    =================
+
+    Distribute items inside a container.
+*/
+
+@use "sass:string";
+@use "layout-settings" as ls;
+
+@mixin emit() {
+
+    .#{ls.$layout-namespace}layout--blocks-grid {
+
+        container: grid-wrap / inline-size;
+        --gutter: var(--sz-m);
+
+
+        #{&}__row {
+            display: grid;
+            gap: var(--gutter);
+        }
+
+
+        #{&}__row + #{&}__row {
+            margin-top: var(--gutter);
+        }
+
+        #{&}__block {
+            padding: var(--gutter);
+        }
+
+        @container grid-wrap (width > #{ls.$layout-main-breakpoint}) {
+
+            #{&}__row {
+                grid-template-columns: repeat(12, 1fr);
+            }
+
+            // Full-width
+            #{&}__row--100 > #{&}__block,
+            #{&}__block--span-all {
+                grid-column: 1 / 13;
+            }
+            // ---------------------//
+
+
+            // Halves
+            & > #{&}__row--50-50 > #{&}__block-1 {
+                grid-column: 1 / 7;
+            }
+
+            & > #{&}__row--50-50 > #{&}__block-2 {
+                grid-column: 7 / 13;
+            }
+            // ---------------------//
+
+
+            // One third / two thirds
+            & > #{&}__row--33-66 > #{&}__block-1 {
+                grid-column: 1 / 5;
+            }
+
+            & > #{&}__row--33-66 > #{&}__block-2 {
+                grid-column: 5 / 13;
+            }
+            // ---------------------//
+
+
+            // Two thirds / one third
+            & > #{&}__row--66-33 > #{&}__block-1 {
+                grid-column: 1 / 9;
+            }
+
+            & > #{&}__row--66-33 > #{&}__block-2 {
+                grid-column: 9 / 13
+            }
+            // ---------------------//
+
+
+            // Thirds
+            & > #{&}__row--33-33-33 > #{&}__block-1 {
+                grid-column: 1 / 5;
+            }
+
+            & > #{&}__row--33-33-33 > #{&}__block-2 {
+                grid-column: 5 / 9;
+            }
+
+            & > #{&}__row--33-33-33 > #{&}__block-3 {
+                grid-column: 9 / 13;
+            }
+            // ---------------------//
+
+
+            // Quarters
+            & > #{&}__row--25-25-25-25 > #{&}__block-1 {
+                grid-column: 1 / 4;
+            }
+
+            & > #{&}__row--25-25-25-25 > #{&}__block-2 {
+                grid-column: 4 / 7;
+            }
+
+            & > #{&}__row--25-25-25-25 > #{&}__block-3 {
+                grid-column: 7 / 10;
+            }
+
+            & > #{&}__row--25-25-25-25 > #{&}__block-4 {
+                grid-column: 10 / 13;
+            }
+            // ---------------------//
+        }
+
+    }
+}

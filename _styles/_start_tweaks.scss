@@ -1,0 +1,251 @@
+// NEED A BETTER PLACE FOR THE FOLLOWING:
+
+@use 'sass:math';
+
+
+
+/* The following overrides TFS styles. I need to put this in STARTCSS when I have a chance:
+TFS
+button,input,label,select,textarea {
+    vertical-align:middle;
+    vertical-align:middle;
+    min-height:2.2em;
+    margin:.2em 0
+}
+*/
+/*button,input,label,select,textarea {
+    margin: 0;
+}*/
+
+
+a[href] img[src$=svg] {
+    background: transparent;
+    padding: 0;
+    border: 0;
+}
+
+[data-fs-block~="inverted"] {
+    background-color: transparent;
+    padding: 0;
+}
+
+
+[data-fs-block~="inverted"] * {
+    color: currentColor;
+}
+
+[data-fs-block~="inverted"] img {
+    background: transparent;
+    padding: 0;
+}
+
+[data-fs-block~="flush"] {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+[data-fs-block~=flush]:last-child {
+    margin-bottom: 0;
+}
+
+
+
+// ---------
+
+
+
+// Links should always be allowed to break (wrap) so they never overflow their container:
+a {
+    word-break: break-word;
+}
+
+// Reduce opacity of external link marker to make less overbearing.
+// NO using a bg image now - look into using a StartCSS var for the color (default to currentColor)
+//a[href][rel~="external"]::after {
+//    opacity: 0.6;
+//}
+
+// This is an icon:
+/*svg[width="1.25em"][height="1.25em"] {
+    display: inline;
+}*/
+/*
+
+// Note these styles will be moved to vars (above) when StartCSS Blockquote is finished.
+blockquote {
+    border-top: 1px dotted var(--t-neutral-color);
+    border-bottom: 1px dotted var(--t-neutral-color);
+
+    //--t-neutral-color-l: var(--t-neutral-color-l--very-light);
+    //background-color: hsl(var(--t-neutral-color-h),var(--t-neutral-color-s),var(--t-neutral-color-l));
+    background-color: rgba(0,0,0,0.07);
+
+    padding: $s__base-rem-space-unit $s__base-rem-space-unit * 2;
+
+    //@include bottom-space-fix();
+}
+
+// We're assuming that only paragraphs are in use here, so it's not ideal, but allowing * children
+// doesn't work if there's a footer/cite.
+
+blockquote > p:first-child::before, blockquote > p:last-child::after {
+    display: block;
+    font-family: times,serif;
+    font-size: 60px;
+    font-size: 6rem;
+    line-height: 0;
+    opacity: 0.7;
+}
+
+blockquote > p:first-child::before {
+    content: "“";
+    content: open-quote;
+    float: left;
+    margin-left: -3.6rem;
+    margin-top: 2.5rem;
+}
+
+blockquote > p:last-child::after {
+    content: "”";
+    content: close-quote;
+    display: inline-block;
+    position: relative;
+    top: 2.5rem;
+}
+
+*/
+// Sort out font sizes for smaller screens:
+@media only all and (max-width: $s__measure) {
+    h1, h2, h3, h4 {
+        word-break: break-word;
+    }
+
+    h1 {
+        line-height: 1.15;
+    }
+
+    h2, h3 {
+        line-height: 1.2;
+    }
+
+    h4 {
+        line-height: 1.6;
+    }
+}
+
+/*
+// Extra overscroll-behavior check to exclude Safari 13 because although it reports it supports
+// min/max it doesn't work properly with line-height.
+@supports (width: unquote("max(1px, 1px)")) and (overscroll-behavior: auto) {
+    h1, h2, h3, h4 {
+        line-height: unquote("max(2.4rem, min(3.6rem, ((20px - 100%) * -999)), min(4.8rem, ((32px - 100%) * -999)), min(6rem, ((44px - 100%) * -999)), min(7.2rem, ((56px - 100%) * -999)))");
+    }
+}*/
+
+h1 {
+    @include s__fluid-type(250px, 672px, 32px, 52px, false, $s__h1-height);
+}
+
+h2 {
+    @include s__fluid-type(250px, 672px, 28px, 40px, false, $s__h2-height);
+}
+
+h3 {
+    @include s__fluid-type(250px, 672px, 24px, 30px, false, $s__h3-height);
+}
+
+h4 {
+    @include s__fluid-type(250px, 672px, 20px, 22px, false, $s__h4-height);
+}
+
+
+
+details,
+fieldset {
+    border-color: hsl(var(--t-primary-color-h), var(--t-primary-color-s), var(--t-primary-color-l-copy));
+}
+
+/*
+    This overrides StartCSS overflow handling - it set a white background to help figures show up,
+    but for rounded images (portraits) the white background shows when it shouldn't.
+    I should probably have a 'data-contains' on the figures, but seeing if I can get away with this.
+    ...
+    So, setting this here turns it off for the styleguide StartCSS test page. Not the end of the
+    world, but I suspect it would also wipe out the 'overflow-box' setting. Not sure. So I think
+    I should apply this in the User / Longform content context.
+*/
+figure {
+    //background: transparent;
+}
+
+/*
+table {
+    @include s__fluid-type(250px, 672px, 10px, 14px);
+
+
+    & {
+        border-color: hsl(var(--t-primary-color-h), var(--t-primary-color-s), var(--t-primary-color-l));
+
+        a {
+            padding-bottom: 1px;
+        }
+    }
+}
+
+caption {
+    background-color: hsl(var(--t-primary-color-h),var(--t-primary-color-s),var(--t-primary-color-l));
+}
+
+th:first-child {
+    text-align: left;
+}
+
+tfoot {
+    font-weight: bold;
+}*/
+
+/*td, th {
+    padding-top: 0.6rem;
+    padding-right: 0.6rem;
+    padding-bottom: calc(0.6rem - 1px);
+    padding-left: 0.6rem;
+    border-color: hsl(var(--t-primary-color-h), var(--t-primary-color-s), var(--t-primary-color-l));
+}
+*/
+/*
+table[data-contains="numbers"] {
+
+    thead th:not(:first-child),
+    td {
+        text-align: right;
+    }
+
+}
+*/
+
+// WARNING the following has just been pasted from template v1 and not checked / verified:
+
+
+// Shouldn't this be in StartCSS?
+
+summary + * {
+    margin-top: $s__base-rem-space-unit;
+}
+
+
+// This is for the details polyfill - I removed the styles there so adding essential back here.
+// May move this to StartCSS
+
+details:not([open]) > *:not(summary) {
+    display: none;
+}
+
+
+// Not sure if this would have a negative impact anywhere if not class-scoped. Used for Staff Profile view:
+.user-profile dd:not(:first-of-type),
+.user-profile dt:not(:first-of-type) {
+    margin-top: math.div($s__base-rem-space-unit, 4);
+    padding-top: math.div($s__base-rem-space-unit, 4);
+    border-top: 1px solid #eee;
+}
+

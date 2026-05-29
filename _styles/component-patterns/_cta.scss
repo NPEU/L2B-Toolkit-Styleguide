@@ -1,0 +1,78 @@
+/*
+    CTA
+    ===
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+$__SEL: #{cfg.base("component-namespace")}cta;
+@mixin emit() {
+    #{$__SEL}[href] {
+        &#{&} {
+            --background-color: var(--base-ui-color-dark);
+            background-color: var(--background-color);
+            border-radius: calc(var(--base-border-radius) * 2);
+            border: 0 none;
+            font-size: 1.2em;
+
+            text-decoration: none;
+
+            box-shadow: 0 0 1em 0px rgba(0, 0 , 0, 0.4);
+
+            display: flex;
+            align-items: center;
+            gap: var(--sz-s);
+
+            padding: var(--sz-s);
+            //padding-block: var(--sz-s);
+            //padding-inline: var(--sz-s) var(--sz-m);
+
+            &:hover, &:active {
+                --background-color: var(--base-ui-color);
+            }
+
+            span {
+                flex: 1 1 auto;
+            }
+
+            span:has(svg) {
+                flex-shrink: 0;
+                flex-grow: 0;
+            }
+
+            &:not(:has(svg)) {
+                text-align: center;
+            }
+
+            svg {
+                width: 2em;
+                height: 2em;
+                margin: 0;
+                vertical-align: middle;
+            }
+
+            &:has(> span:first-child > svg:only-child) {
+                padding-inline-end: var(--sz-m);
+            }
+
+            &:has(> span:last-child > svg:only-child) {
+                padding-inline-start: var(--sz-m);
+            }
+        }
+    }
+
+
+    #{$__SEL}--inline[href] {
+        &#{&} {
+            display: inline-flex;
+        }
+    }
+
+
+    #{$__SEL}--small[href] {
+        &#{&} {
+            font-size: 1em;
+        }
+    }
+
+}

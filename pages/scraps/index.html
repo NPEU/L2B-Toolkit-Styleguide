@@ -1,0 +1,54 @@
+---
+layout: structure--page
+title: Home Page
+alt_theme: false
+---
+<style>
+.intelliwrap {
+    background-color: #eee;
+    margin: 1em;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+
+}
+
+
+.el-box {
+    height: 80px;
+    width: 150px;
+    padding: 0.5em;
+    background-color: #ddd;
+    flex: 0 0 auto;
+
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.5) inset;
+}
+
+@container intelliwrap (height <= 150px) {
+
+    .el-box {
+        outline: 2px solid red;
+    }
+}
+</style>
+
+<div class="intelliwrap">
+
+    <div class="el-box">
+        <p>1</p>
+    </div>
+    <div class="el-box">
+        <p>2</p>
+    </div>
+    <div class="el-box">
+        <p>3</p>
+    </div>
+    <div class="el-box">
+        <p>4</p>
+    </div>
+    <div class="el-box">
+        <p>5</p>
+    </div>
+</div>

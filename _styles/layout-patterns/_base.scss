@@ -1,0 +1,368 @@
+/*
+    Base Layout
+    ===========
+
+    This file establishes classes and variables for use in all other specific layouts, and helps to
+    clarify how layout should be used.
+
+    Rules
+    ----
+
+    * Layout is independent of decoration.
+    * Layouts consist of two wrappers and one or more layout boxes.
+    * The specific layout determines how these boxes should behave and arrange themselves.
+*/
+
+//@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+@use "layout-settings" as ls;
+
+
+@mixin emit() {
+    .#{ls.$layout-namespace}layout {
+        --layout-spacing-unit: #{ls.$layout-spacing-unit};
+        --layout-spacing-unit--xs: #{ls.spacing-xs()};
+        --layout-spacing-unit--s: #{ls.spacing-s()};
+        --layout-spacing-unit--l: #{ls.spacing-l()};
+        --layout-spacing-unit--xl: #{ls.spacing-xl()};
+
+        &#{&},
+        .#{ls.$layout-namespace}box {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style-type: none;
+        }
+
+        /*
+            1. This allows for --expand to work.
+        */
+        //.#{ls.$layout-namespace}layout__inner {
+        &#{&} {
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* [1] */
+
+            --g: 0rem;
+
+            container-type: inline-size;
+        }
+
+        .#{ls.$layout-namespace}box {
+            display: block;
+            flex-grow: 1;
+            flex-shrink: 1;
+            flex-basis: auto;
+        }
+
+        .#{ls.$layout-namespace}box__separator {
+            display: inline-block;
+            flex-grow: 0;
+            flex-shrink: 0;
+            flex-basis: auto;
+        }
+
+        /*
+            Use this to for things like sticky footers (main layout) or to allow a row item to fill the row.
+        */
+        .#{ls.$layout-namespace}box--expand {
+            flex-grow: 9999 !important;
+        }
+
+        .#{ls.$layout-namespace}box--force-expand {
+            flex-grow: 9999 !important;
+            min-width: 100% !important;
+        }
+
+        .#{ls.$layout-namespace}box--center {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-direction: column !important;
+
+            & > * {
+                flex: 0 1 auto !important;
+            }
+        }
+
+        .#{ls.$layout-namespace}box--push-apart {
+            margin-inline: auto !important;
+        }
+
+        .#{ls.$layout-namespace}box--push-end {
+            margin-inline-start: auto !important;
+        }
+
+
+        // Switch to row:
+        &.#{ls.$layout-namespace}row {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: stretch;
+
+            .#{ls.$layout-namespace}box {
+                flex-grow: 1;
+            }
+        }
+
+        &.#{ls.$layout-namespace}row.#{ls.$layout-namespace}row--start {
+            justify-content: flex-start;
+
+            .#{ls.$layout-namespace}box {
+                flex-grow: 0;
+            }
+        }
+
+        &.#{ls.$layout-namespace}row.#{ls.$layout-namespace}row--end {
+            justify-content: flex-end;
+
+            .#{ls.$layout-namespace}box {
+                flex-grow: 0;
+            }
+        }
+
+        &.#{ls.$layout-namespace}row.#{ls.$layout-namespace}row--center {
+            justify-content: center;
+
+            .#{ls.$layout-namespace}box {
+                flex-grow: 0;
+            }
+        }
+
+        &.#{ls.$layout-namespace}row.#{ls.$layout-namespace}row--push-apart {
+            justify-content: space-between;
+
+            .#{ls.$layout-namespace}box {
+                flex-grow: 0;
+            }
+        }
+
+        // Medium (default)
+        &.#{ls.$layout-namespace}gutter,
+        &.#{ls.$layout-namespace}gutter--m {
+            //--g: calc(var(--layout-spacing-unit) * 2);
+            --g: var(--layout-spacing-unit);
+        }
+
+        // Extra Small
+        &.#{ls.$layout-namespace}gutter--xs {
+            --g: var(--layout-spacing-unit--xs);
+        }
+
+        // Small
+        &.#{ls.$layout-namespace}gutter--s {
+            --g: var(--layout-spacing-unit--s);
+        }
+
+        // Large
+        &.#{ls.$layout-namespace}gutter--l {
+            --g: var(--layout-spacing-unit--l);
+        }
+
+        // Extra Large
+        &.#{ls.$layout-namespace}gutter--xl {
+            --g: var(--layout-spacing-unit--xl);
+        }
+
+        [class*="#{ls.$layout-namespace}gutter"] {
+            gap: var(--g);
+        }
+
+        &.#{ls.$layout-namespace}row-gutter {
+            column-gap: 0;
+            row-gap: var(--g);
+        }
+
+        &.#{ls.$layout-namespace}column-gutter {
+            column-gap: var(--g);
+            row-gap: 0;
+        }
+
+
+        &.#{ls.$layout-namespace}gutter--xs,
+        &.#{ls.$layout-namespace}gutter--s,
+        &.#{ls.$layout-namespace}gutter,
+        &.#{ls.$layout-namespace}gutter--m,
+        &.#{ls.$layout-namespace}gutter--xl,
+        &.#{ls.$layout-namespace}gutter--l {
+            padding: var(--g);
+        }
+
+        &.#{ls.$layout-namespace}flush-edge-gutter.#{ls.$layout-namespace}flush-edge-gutter {
+            padding: 0;
+            //margin: 0;
+        }
+
+        &.#{ls.$layout-namespace}flush-inline-gutter.#{ls.$layout-namespace}flush-inline-gutter {
+            padding-inline-start: 0;
+            padding-inline-end: 0;
+            //margin: 0;
+        }
+
+        &.#{ls.$layout-namespace}flush-block-gutter.#{ls.$layout-namespace}flush-block-gutter {
+            padding-block-start: 0;
+            padding-block-end: 0;
+            //margin: 0;
+        }
+
+
+        // Preserve space between items (used for text groups):
+        &.#{ls.$layout-namespace}preserve-space .#{ls.$layout-namespace}box {
+            &::after {
+                content: "\00a0";
+            }
+        }
+
+        // Medium padding (default)
+        .#{ls.$layout-namespace}box--space--edge,
+        .#{ls.$layout-namespace}box--space--edge--m,
+        .#{ls.$layout-namespace}box--space--block,
+        .#{ls.$layout-namespace}box--space--block--m,
+        .#{ls.$layout-namespace}box--space--block-start,
+        .#{ls.$layout-namespace}box--space--block-start--m {
+            padding-block-start: var(--layout-spacing-unit);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge,
+        .#{ls.$layout-namespace}box--space--edge--m,
+        .#{ls.$layout-namespace}box--space--block,
+        .#{ls.$layout-namespace}box--space--block--m,
+        .#{ls.$layout-namespace}box--space--block-end,
+        .#{ls.$layout-namespace}box--space--block-end--m {
+            padding-block-end: var(--layout-spacing-unit);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge,
+        .#{ls.$layout-namespace}box--space--edge--m,
+        .#{ls.$layout-namespace}box--space--inline,
+        .#{ls.$layout-namespace}box--space--inline--m,
+        .#{ls.$layout-namespace}box--space--inline-start,
+        .#{ls.$layout-namespace}box--space--inline-start--m {
+            padding-inline-start: var(--layout-spacing-unit);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge,
+        .#{ls.$layout-namespace}box--space--edge--m,
+        .#{ls.$layout-namespace}box--space--inline,
+        .#{ls.$layout-namespace}box--space--inline--m,
+        .#{ls.$layout-namespace}box--space--inline-end,
+        .#{ls.$layout-namespace}box--space--inline-end--m {
+            padding-inline-end: var(--layout-spacing-unit);
+        }
+
+        // XS padding
+        .#{ls.$layout-namespace}box--space--edge--xs,
+        .#{ls.$layout-namespace}box--space--block--xs,
+        .#{ls.$layout-namespace}box--space--block-start--xs {
+            padding-block-start: var(--layout-spacing-unit--xs);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--xs,
+        .#{ls.$layout-namespace}box--space--block--xs,
+        .#{ls.$layout-namespace}box--space--block-end--xs {
+            padding-block-end: var(--layout-spacing-unit--xs);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--xs,
+        .#{ls.$layout-namespace}box--space--inline--xs,
+        .#{ls.$layout-namespace}box--space--inline-start--xs {
+            padding-inline-start: var(--layout-spacing-unit--xs);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--xs,
+        .#{ls.$layout-namespace}box--space--inline--xs,
+        .#{ls.$layout-namespace}box--space--inline-end--xs {
+            padding-inline-end: var(--layout-spacing-unit--xs);
+        }
+
+        // S padding
+        .#{ls.$layout-namespace}box--space--edge--s,
+        .#{ls.$layout-namespace}box--space--block--s,
+        .#{ls.$layout-namespace}box--space--block-start--s {
+            padding-block-start: var(--layout-spacing-unit--s);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--s,
+        .#{ls.$layout-namespace}box--space--block--s,
+        .#{ls.$layout-namespace}box--space--block-end--s {
+            padding-block-end: var(--layout-spacing-unit--s);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--s,
+        .#{ls.$layout-namespace}box--space--inline--s,
+        .#{ls.$layout-namespace}box--space--inline-start--s {
+            padding-inline-start: var(--layout-spacing-unit--s);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--s,
+        .#{ls.$layout-namespace}box--space--inline--s,
+        .#{ls.$layout-namespace}box--space--inline-end--s {
+            padding-inline-end: var(--layout-spacing-unit--s);
+        }
+
+        // L padding
+        .#{ls.$layout-namespace}box--space--edge--l,
+        .#{ls.$layout-namespace}box--space--block--l,
+        .#{ls.$layout-namespace}box--space--block-start--l {
+            padding-block-start: var(--layout-spacing-unit--l);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--l,
+        .#{ls.$layout-namespace}box--space--block--l,
+        .#{ls.$layout-namespace}box--space--block-end--l {
+            padding-block-end: var(--layout-spacing-unit--l);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--l,
+        .#{ls.$layout-namespace}box--space--inline--l,
+        .#{ls.$layout-namespace}box--space--inline-start--l {
+            padding-inline-start: var(--layout-spacing-unit--l);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--l,
+        .#{ls.$layout-namespace}box--space--inline--l,
+        .#{ls.$layout-namespace}box--space--inline-end--l {
+            padding-inline-end: var(--layout-spacing-unit--l);
+        }
+
+        // XL padding
+        .#{ls.$layout-namespace}box--space--edge--xl,
+        .#{ls.$layout-namespace}box--space--block--xl,
+        .#{ls.$layout-namespace}box--space--block-start--xl {
+            padding-block-start: var(--layout-spacing-unit--xl);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--xl,
+        .#{ls.$layout-namespace}box--space--block--xl,
+        .#{ls.$layout-namespace}box--space--block-end--xl {
+            padding-block-end: var(--layout-spacing-unit--xl);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--xl,
+        .#{ls.$layout-namespace}box--space--inline--xl,
+        .#{ls.$layout-namespace}box--space--inline-start--xl {
+            padding-inline-start: var(--layout-spacing-unit--xl);
+        }
+
+        .#{ls.$layout-namespace}box--space--edge--xl,
+        .#{ls.$layout-namespace}box--space--inline--xl,
+        .#{ls.$layout-namespace}box--space--inline-end--xl {
+            padding-inline-end: var(--layout-spacing-unit--xl);
+        }
+
+        // Item bases:
+        @each $basis in ls.$layout-bases {
+            &.#{ls.$layout-namespace}basis--#{$basis} > .#{ls.$layout-namespace}box {
+                flex-basis: #{$basis}rem;
+                --b: #{$basis}rem;
+            }
+        }
+
+        // Item limits:
+        @each $limit in ls.$layout-limits {
+            &.#{ls.$layout-namespace}limit--#{$limit} > .#{ls.$layout-namespace}box {
+                max-width: #{$limit}rem;
+            }
+        }
+    }
+}

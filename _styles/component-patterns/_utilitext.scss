@@ -1,0 +1,104 @@
+/*
+    Utilitext
+    =========
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+@mixin emit() {
+    #{cfg.base("component-namespace")}utilitext {
+        &#{&} {
+            margin-top: 0;
+            margin-bottom: 0;
+
+            //font-size: 0.875em;
+            font-size: 0.8125em;
+
+            a[href] {
+
+                svg:last-child:not(:only-child) {
+                    margin-left: 0.3em;
+                    margin-right: 0;
+                }
+
+                svg:first-child:not(:only-child) {
+                    margin-left: 0;
+                    margin-right: 0.3em;
+                }
+
+            }
+        }
+
+        &#{&}--skiplinks {
+            position: relative;
+        }
+
+        &#{&}--skiplinks a[href] {
+            border: 0;
+            clip: rect(0 0 0 0);
+            height: auto;
+            margin: 0;
+            overflow: hidden;
+            padding: 0;
+            position: absolute;
+            width: 1px;
+            white-space: nowrap;
+
+            &:active, &:focus {
+                clip: auto;
+                height: auto;
+                overflow: visible;
+                position: initial;
+                white-space: inherit;
+                width: auto;
+                position: relative;
+            }
+        }
+
+        &#{&}--smaller {
+            font-size: 0.8125em;
+        }
+
+        &#{&} button {
+            border-radius: 0;
+            min-height: 0;
+            //color: $s__anchor-text-color;
+            //background-color: transparent;
+            vertical-align: baseline;
+            line-height: normal;
+            display: inline;
+            padding: 0;
+            margin: 0;
+
+            border: 0 none;
+
+            text-decoration: underline;
+
+
+            text-decoration-line: underline;
+            text-decoration-style: cfg.elements("anchor-line-style");
+            text-decoration-thickness: cfg.elements("anchor-line-width");
+            //text-underline-offset:     $s__anchor-line-offset;
+
+            //-webkit-text-decoration-skip: objects; /* 1 */
+
+            touch-action: manipulation; /* 2 */
+
+            &:hover,
+            &:active {
+                text-decoration: underline cfg.elements("anchor-line-style--alt") currentColor cfg.elements("anchor-line-width");
+                --background-color: var(--button-color, var(--base-ui-color));
+            }
+
+            &:focus-within {
+                outline: 2px solid transparent; /* [1] */
+            }
+
+            @if cfg.flags("use-focus-shadow") {
+                &:focus-within {
+                    box-shadow: cfg.tokens("outline-shadow");
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+/*
+    Page Wrap
+    =========
+*/
+
+//@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+@mixin emit() {
+
+    .page-wrap {
+        &#{&} {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            --background-color: #fff;
+            background-color: var(--background-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+            box-shadow: 0 0 2.4rem 0.6rem #000;
+
+            & > * {
+                flex-grow: 1;
+            }
+        }
+    }
+}

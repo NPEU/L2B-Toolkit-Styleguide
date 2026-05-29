@@ -1,0 +1,18 @@
+/*
+    Card
+    ====
+*/
+
+@use "../../bower_components/Fall-Back-Start-CSS/scss/start-config" as cfg;
+
+@mixin emit() {
+    #{cfg.base("component-namespace")}card {
+        &#{&} {
+            padding: var(--sz-m);
+            border: var(--base-border-width) var(--base-border-style) var(--base-border-color);
+            border-radius: var(--base-border-radius);
+            background: var(--background-color);
+            color: var(--color);
+        }
+    }
+}

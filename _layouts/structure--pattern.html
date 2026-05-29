@@ -1,0 +1,43 @@
+---
+layout: structure
+base_href: http://localhost:4008/
+head_stylesheets: ['/css/testing.css']
+---
+<div class="l-layout  l-gutter  page-wrap">
+    <div class="l-layout__inner">
+
+        <div class="l-box">
+
+            <header>
+                <h1 tabindex="-1">{{ page.title }}</h1>
+                {% if page.url != '/' %}
+                {% include breadcrumbs.html %}
+                {% endif %}
+                <hr>
+            </header>
+
+            {% include section-menu.html %}
+
+        </div>
+
+
+        <div class="l-box  l-box--expand">
+
+            <main>
+            {{ content }}
+            </main>
+
+        </div>
+
+        <div class="l-box">
+
+            <footer>
+                <hr>
+                <p>Footer</p>
+            </footer>
+
+        </div>
+
+    </div>
+</div>
+

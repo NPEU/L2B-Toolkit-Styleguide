@@ -1,0 +1,25 @@
+/*
+    Center Layout
+    =============
+*/
+
+@use "layout-settings" as ls;
+
+/*
+    I'm considering using grid for this.
+    It is already necessary for IE11
+*/
+
+@mixin emit() {
+    .#{ls.$layout-namespace}center {
+        &#{&} {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        & > * {
+            flex: 0 1 auto;
+        }
+    }
+}
